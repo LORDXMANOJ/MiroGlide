@@ -1,0 +1,667 @@
+/* The full-screen desktop: `desk-` classes. See src/desk/main.tsx for its two windows. */
+
+:root {
+  --desk-bar-h: 60px; /* BAR_HEIGHT in src-tauri/src/desk/mod.rs */
+  --desk-bar-bg: #101116;
+  --desk-icon: 60px;
+}
+.is-bar,
+.is-bar body {
+  background: transparent;
+}
+#root {
+  position: relative;
+}
+
+/* ---------- Wallpaper ---------- */
+.desk-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+/* An evening sky over dark hills. */
+.desk-wallpaper--dusk {
+  background:
+    radial-gradient(70% 34% at 18% 108%, #0a0d14 98%, transparent 100%),
+    radial-gradient(80% 40% at 82% 116%, #0e131d 98%, transparent 100%),
+    radial-gradient(60% 46% at 52% 116%, #151c2a 98%, transparent 100%),
+    radial-gradient(60% 50% at 68% 84%, rgb(231 154 108 / 0.55), transparent 70%),
+    linear-gradient(#141b2e, #2c3a58 48%, #6d6679 78%, #a77a6c);
+}
+.desk-wallpaper--paper {
+  background: radial-gradient(90% 80% at 20% 0%, #2a2d35, transparent 70%), #131418;
+}
+/* Layers of sea. */
+.desk-wallpaper--tide {
+  background:
+    radial-gradient(90% 40% at 20% 112%, #06222a 98%, transparent 100%),
+    radial-gradient(100% 50% at 86% 118%, #0a323a 98%, transparent 100%),
+    radial-gradient(110% 64% at 40% 124%, #12474e 98%, transparent 100%),
+    linear-gradient(#0d2531, #1f5a63 60%, #6fa29b);
+}
+.desk-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  background-color: var(--glass-fill-hover);
+}
+
+/* ---------- Desk: icon pages ---------- */
+.desk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--wallpaper-base);
+}
+.desk:focus-visible {
+  box-shadow: none; /* it only takes keys; the icons show the focus */
+}
+.desk-pages {
+  position: absolute;
+  inset: var(--space-8) var(--space-10) calc(var(--desk-bar-h) + var(--space-10));
+}
+.desk-page {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.desk-item {
+  min-width: 0;
+  min-height: 0;
+}
+.desk-item.is-lifted {
+  opacity: 0.25;
+}
+.desk-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  touch-action: none;
+}
+.desk-icon__art {
+  position: relative;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.desk-icon .apps-icon {
+  width: var(--desk-icon);
+  height: var(--desk-icon);
+}
+.desk-icon__label {
+  max-width: 100%;
+  padding: 0 var(--space-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+}
+.desk .desk-icon__label {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.75);
+}
+.desk-icon:active .desk-icon__art {
+  transform: scale(0.94);
+}
+.desk-icon[aria-busy="true"] .apps-icon {
+  opacity: 0.45;
+}
+.desk-icon__busy {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+@media (hover: hover) {
+  .desk-icon:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+}
+.desk-drop {
+  border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  pointer-events: none;
+}
+.desk-ghost {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  top: 0;
+  padding: var(--space-3);
+  pointer-events: none;
+}
+
+/* An icon that fills more than one place, as on the phone. */
+.desk-icon--big {
+  container-type: size;
+}
+.desk-icon--big .apps-icon {
+  width: min(68cqw, 100cqh - 48px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 24%;
+}
+
+/* ---------- Widgets ---------- */
+.desk-widget {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  touch-action: none;
+}
+.desk-widget img,
+.desk-ghost--widget img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.desk-widget__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgb(16 17 22 / 0.55);
+  color: var(--ink-muted);
+}
+.desk-ghost--widget {
+  padding: var(--space-2);
+}
+
+/* ---------- Add a widget ---------- */
+.desk-picker {
+  width: min(560px, 90vw);
+  height: min(680px, 80vh);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: #1b1c22;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow-lg);
+}
+.desk-picker::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+.desk-picker__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-5) var(--space-5) 0;
+}
+.desk-picker__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.desk-picker__head h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.desk-picker__head button {
+  border: 0;
+  background: transparent;
+}
+.desk-picker .desk-drawer__search {
+  flex: none;
+  width: 100%;
+}
+.desk-picker__list {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: var(--space-5);
+}
+.desk-picker__app {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+.desk-picker__app + .desk-picker__app {
+  border-top: 1px solid var(--glass-line);
+}
+.desk-picker__app .apps-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  font-size: var(--text-lg);
+}
+.desk-picker__app h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+.desk-picker__app ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.desk-picker__app li button {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--glass-fill);
+  color: var(--ink);
+}
+.desk-picker__app li button:hover {
+  background: var(--glass-fill-hover);
+}
+
+/* ---------- Clock ---------- */
+.desk-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-right: var(--space-4);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
+}
+.desk-clock__time {
+  font-family: var(--font-display);
+  font-size: 76px;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.desk-clock__date {
+  margin-top: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+/* ---------- Page dots, messages ---------- */
+.desk-dots {
+  position: absolute;
+  bottom: calc(var(--desk-bar-h) + var(--space-1));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+.desk-dots button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.desk-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.4);
+}
+.desk-dots button[aria-current]::before {
+  background: #fff;
+}
+.desk-note {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--desk-bar-h) + var(--space-10));
+  z-index: 6;
+  transform: translateX(-50%);
+  max-width: min(560px, 80vw);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow-lg);
+  font-size: var(--text-base);
+}
+.desk-note--phone {
+  bottom: auto;
+  top: 42%;
+  font-size: var(--text-lg);
+}
+
+/* ---------- Bar ---------- */
+.desk-bar {
+  position: absolute;
+  z-index: 21;
+  inset: auto 0 0;
+  height: var(--desk-bar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  background: var(--desk-bar-bg);
+  box-shadow: inset 0 1px 0 var(--glass-line);
+  touch-action: none;
+}
+.desk-bar button {
+  border: 0;
+  background: transparent;
+}
+.desk-bar svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.desk-bar__apps {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 44px;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+}
+.desk-bar__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+}
+.desk-bar__icon:disabled {
+  opacity: 0.35;
+}
+.desk-bar [aria-expanded="true"] {
+  background: var(--glass-fill-hover);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .desk-bar__apps:hover,
+  .desk-bar__icon:not(:disabled):hover,
+  .desk-task:hover {
+    background: var(--glass-fill-hover);
+    color: var(--ink);
+  }
+}
+.desk-bar__tasks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+.desk-bar__gap {
+  width: 1px;
+  height: 24px;
+  margin: 0 var(--space-2);
+  background: var(--glass-line);
+}
+.desk-task {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+.desk-task .apps-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-lg);
+}
+.desk-task[aria-busy="true"] .apps-icon {
+  animation: desk-wait 0.9s ease-in-out infinite alternate;
+}
+@keyframes desk-wait {
+  to {
+    opacity: 0.35;
+  }
+}
+/* Open: a small mark. In use: a long one in the accent colour. */
+.desk-task[data-open]::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  width: 6px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-faint);
+}
+.desk-task[data-active] {
+  background: var(--glass-fill);
+}
+.desk-task[data-active]::after {
+  width: 18px;
+  background: var(--accent);
+}
+/* The mouse rests on an open app. Windows draws the live picture into __picture, which is a hole
+   in the card, so that it doesn't matter whether that is in front of the page or behind it. */
+.desk-preview {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(var(--desk-bar-h) + var(--space-2));
+  min-width: 200px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.desk-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  pointer-events: none;
+}
+.desk-preview__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-1) 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+.desk-preview__head > span:not(.apps-icon) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk-preview__close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+}
+.desk-preview__close svg {
+  width: 16px;
+  height: 16px;
+}
+@media (hover: hover) {
+  .desk-preview__close:hover {
+    background: var(--glass-fill-hover);
+    color: var(--ink);
+  }
+}
+.desk-preview__body {
+  display: grid;
+  place-items: center;
+  padding: 0 var(--space-2) var(--space-2);
+}
+.desk-preview__picture {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 0 0 100vmax var(--desk-bar-bg);
+}
+.desk-preview__picture[data-example] {
+  background: linear-gradient(var(--glass-fill-hover), var(--glass-fill));
+}
+.desk-bar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+.desk-bar__badge {
+  position: relative;
+  display: grid;
+}
+.desk-bar__badge > :not(svg) {
+  position: absolute;
+  top: -8px;
+  left: 11px;
+}
+.desk-bar__phone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+}
+.desk-bar__phone .is-low {
+  color: var(--red);
+}
+.desk-bar__clock {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  text-align: right;
+  white-space: nowrap;
+}
+.desk-track {
+  display: flex;
+  align-items: center;
+  max-width: 300px;
+  margin-right: var(--space-2);
+  padding-left: var(--space-2);
+  font-size: var(--text-md);
+}
+.desk-track img {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+}
+.desk-track__title {
+  min-width: 0;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Panels above the bar ---------- */
+.desk-shade {
+  position: absolute;
+  inset: 0;
+}
+.is-bar .inbox-panel,
+.is-desk .inbox-panel {
+  top: auto;
+  right: var(--space-3);
+  bottom: calc(var(--desk-bar-h) + var(--space-3));
+  height: min(760px, calc(100vh - var(--desk-bar-h) - var(--space-8)));
+  background: #1b1c22; /* the desktop behind can't be blurred through a window */
+}
+@starting-style {
+  .is-bar .inbox-panel,
+  .is-desk .inbox-panel {
+    transform: translateY(12px);
+  }
+}
+.is-bar .apps-menu {
+  background: #24262d;
+}
+
+/* ---------- All apps ---------- */
+.desk-drawer {
+  position: absolute;
+  z-index: 20;
+  inset: 0 0 var(--desk-bar-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  background: rgb(14 15 19 / 0.985);
+  touch-action: none;
+  transition-property: opacity, transform;
+  transition-duration: var(--dur-slow);
+  transition-timing-function: var(--ease-out);
+}
+@starting-style {
+  .desk-drawer {
+    opacity: 0;
+    transform: translateY(8%);
+  }
+}
+.desk-drawer__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: min(460px, 80vw);
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill-hover);
+  color: var(--ink-muted);
+}
+.desk-drawer__search:focus-within {
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.desk-drawer__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-lg);
+  box-shadow: none;
+}
+.desk-drawer__search input::placeholder {
+  color: var(--ink-faint);
+}
+.desk-drawer__list {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  grid-auto-rows: 118px;
+  align-content: start;
+  width: min(1320px, 92vw);
+  margin: 0;
+  padding: 4px 4px var(--space-8);
+  overflow-y: auto;
+  list-style: none;
+}
+.desk-drawer__empty {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--ink-muted);
+}

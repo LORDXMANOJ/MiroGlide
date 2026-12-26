@@ -1,0 +1,20 @@
+MiroGlide
+Copyright 2026 LORDXMANOJ and MiroGlide contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+MiroGlide uses these programs and libraries. They are not part of this repository; scripts/get-tools.ps1
+and the package managers download them from their own sources.
+
+- scrcpy 4.1, Apache-2.0, Copyright Genymobile and Romain Vimont. https://github.com/Genymobile/scrcpy
+  Its Windows package also holds SDL (zlib licence), FFmpeg (LGPL-2.1-or-later) and libusb (LGPL-2.1-or-later).
+- Android platform tools (adb), Apache-2.0, The Android Open Source Project.
+- Tauri, MIT or Apache-2.0. React, MIT. glisse, MIT. Lucide, ISC.
+- AndroidX, Jetpack Compose, Kotlin, OkHttp, ZXing, all Apache-2.0.
+
+The messages to the ViGEmBus driver (src-tauri/src/xpad/vigem.rs) follow the public header files of
+ViGEmClient, MIT, Copyright (c) 2018 Benjamin Höglinger-Stelzer. The driver itself (BSD-3-Clause) is
+installed by the user from its own page.
+
+Android is a trademark of Google LLC. Xbox is a trademark of Microsoft Corporation. MiroGlide is an
+independent project and is not affiliated with, sponsored by or endorsed by Google, Microsoft or Genymobile.

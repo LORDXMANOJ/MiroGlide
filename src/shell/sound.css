@@ -1,0 +1,140 @@
+/* Sound panel (and the volume sliders in Tools). The panel itself is in inbox.css. */
+
+.sound {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: var(--space-3);
+}
+.sound h3 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+.sound-note {
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+.sound-volumes + .sound-note {
+  margin-top: var(--space-3);
+}
+
+/* ---------- What plays ---------- */
+.sound-tracks,
+.sound-volumes {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 0;
+}
+.sound-tracks {
+  gap: var(--space-5);
+}
+.sound-track__head {
+  display: flex;
+  gap: var(--space-3);
+}
+.sound-track__art,
+.sound-track__head .apps-icon {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+.sound-track__text {
+  flex: 1;
+  min-width: 0;
+}
+.sound-track__title,
+.sound-track__artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound-track__title {
+  font-weight: var(--weight-semibold);
+}
+.sound-track__artist {
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+.sound-track__buttons {
+  display: flex;
+  gap: var(--space-1);
+  margin: var(--space-1) 0 0 calc(-1 * var(--space-2));
+}
+.sound-track__buttons button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition-property: background-color, scale;
+  transition-duration: var(--dur-fast);
+}
+.sound-track__buttons button:hover:not(:disabled) {
+  background: var(--glass-fill-hover);
+}
+.sound-track__buttons button:active:not(:disabled) {
+  scale: 0.95;
+}
+.sound-track__buttons button:disabled {
+  color: var(--ink-faint);
+  opacity: 0.5;
+  cursor: default;
+}
+.sound-track__buttons svg {
+  width: 17px;
+  height: 17px;
+}
+.sound-track__time {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* ---------- Volumes ---------- */
+.sound-volumes {
+  gap: var(--space-1);
+}
+.sound-volume {
+  display: grid;
+  grid-template-columns: 20px 7.6em minmax(0, 1fr) 2.8em;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: 32px;
+  font-size: var(--text-md);
+}
+.sound-volume__icon svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  color: var(--ink-muted);
+}
+.sound-volume--quiet .sound-volume__icon {
+  opacity: 0.55;
+}
+.sound-volume__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sound-volume__value {
+  font-size: var(--text-sm);
+  text-align: right;
+  color: var(--ink-muted);
+}

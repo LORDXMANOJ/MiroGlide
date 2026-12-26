@@ -1,0 +1,605 @@
+/* ---------- Apps section ---------- */
+.apps {
+  position: relative;
+}
+
+/* Search in the header */
+.apps-search {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  width: 280px;
+}
+.apps-search > :first-child {
+  width: 100%;
+}
+.apps-search input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.apps-search > :first-child:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+}
+.apps-search__count {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+.apps-empty {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Grid ---------- */
+.apps-panel {
+  padding: var(--space-4);
+}
+.apps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: var(--space-2);
+}
+
+.apps-tile {
+  position: relative;
+  animation: apps-in var(--dur-slow) var(--ease-out) both;
+}
+@keyframes apps-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+
+.apps-tile__main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition-property: background-color, box-shadow;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+.apps-tile__main:hover {
+  background: var(--glass-fill);
+}
+.apps-tile__main:active .apps-tile__art {
+  transform: scale(0.94);
+}
+.apps-tile__main:focus-visible {
+  background: var(--glass-fill-hover);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.apps-tile__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.apps-tile__label {
+  max-width: 100%;
+  font-size: var(--text-md);
+  line-height: var(--leading-tight);
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  min-height: calc(2em * var(--leading-tight));
+}
+
+/* Small dot under an app that is open in a window */
+.apps-tile__dot {
+  position: absolute;
+  top: calc(var(--space-3) + 60px);
+  left: 50%;
+  margin-left: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition-property: opacity, transform;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+.apps-tile--open .apps-tile__dot {
+  opacity: 1;
+  transform: none;
+}
+
+.apps-tile--opening .apps-icon {
+  opacity: 0.5;
+}
+.apps-tile__spinner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.apps-tile__spinner svg,
+.apps-spin {
+  animation: apps-spin 0.9s linear infinite;
+}
+@keyframes apps-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ⋯ button: appears on hover/focus of the tile */
+.apps-tile__more {
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-1);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  color: var(--ink-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition-property: opacity, background-color, color;
+  transition-duration: var(--dur-fast);
+}
+.apps-tile__more::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.apps-tile:hover .apps-tile__more,
+.apps-tile:focus-within .apps-tile__more {
+  opacity: 1;
+}
+.apps-tile__more:hover {
+  background: rgb(0 0 0 / 0.55);
+  color: var(--ink);
+}
+
+/* ---------- Letter icon ---------- */
+.apps-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: hsl(var(--app-hue) 60% 82%);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  background: hsl(var(--app-hue) 26% 25%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+}
+.apps-icon--real {
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+.apps-icon--md {
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  font-size: var(--text-xl);
+}
+.apps-icon--sm {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+}
+.apps-icon--xs {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+}
+
+/* ---------- Loading skeleton ---------- */
+.apps-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  animation: apps-pulse 1.4s var(--ease-in-out) infinite;
+}
+.apps-skeleton__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--glass-fill-hover);
+}
+.apps-skeleton__label {
+  width: 64px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+}
+@keyframes apps-pulse {
+  50% { opacity: 0.45; }
+}
+
+/* ---------- Taskbar (open windows) ---------- */
+.apps-taskbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), inset 0 0 0 1px var(--glass-line-soft), var(--shadow-md);
+  animation: apps-in var(--dur-base) var(--ease-out) both;
+}
+.apps-taskbar__title {
+  flex: none;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.apps-taskbar__list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.apps-taskbar__actions {
+  flex: none;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.apps-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  box-shadow: inset 0 0 0 1px var(--glass-line-soft);
+  transition: background-color var(--dur-fast);
+}
+.apps-chip:hover {
+  background: var(--glass-fill-hover);
+}
+.apps-chip--starting {
+  opacity: 0.65;
+}
+.apps-chip__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 200px;
+  padding: 5px var(--space-2) 5px 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+.apps-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.apps-chip__audio {
+  display: inline-flex;
+  color: var(--accent);
+}
+.apps-chip__close {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--dur-fast);
+}
+.apps-chip__close:hover {
+  background: var(--red-soft);
+  color: var(--ink);
+}
+.apps-chip__main:focus-visible,
+.apps-chip__close:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+/* ---------- Context menu ---------- */
+.apps-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 220px;
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), inset 0 0 0 1px var(--glass-line), var(--shadow-lg);
+  transform-origin: top left;
+  animation: apps-menu-in var(--dur-fast) var(--ease-out);
+}
+@keyframes apps-menu-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+.apps-menu__item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 7px var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+}
+.apps-menu__item:hover,
+.apps-menu__item:focus-visible {
+  background: var(--glass-fill-hover);
+  outline: none;
+}
+.apps-menu__item[aria-disabled="true"] {
+  color: var(--ink-faint);
+  cursor: default;
+}
+.apps-menu__item[aria-disabled="true"]:hover {
+  background: transparent;
+}
+.apps-menu__item--danger:not([aria-disabled="true"]) {
+  color: var(--red-ink);
+}
+.apps-menu__icon {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  flex: none;
+  color: inherit;
+  opacity: 0.85;
+}
+.apps-menu__text {
+  display: flex;
+  flex-direction: column;
+}
+.apps-menu__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+.apps-menu__sep {
+  height: 1px;
+  margin: var(--space-1) var(--space-2);
+  background: var(--glass-line-soft);
+}
+
+/* ---------- Drop to install ---------- */
+.apps-drop {
+  position: fixed;
+  inset: var(--titlebar-h) var(--infobar-w) 0 var(--sidebar-w);
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.apps-drop--show {
+  opacity: 1;
+}
+.apps-drop__card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--accent-line);
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  color: var(--accent);
+  transform: scale(0.98);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.apps-drop--show .apps-drop__card {
+  transform: none;
+}
+.apps-drop__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
+}
+.apps-drop__hint {
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+
+/* ---------- Install progress ---------- */
+.apps-install {
+  position: relative;
+  padding: var(--space-3) var(--space-10) var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), inset 0 0 0 1px var(--glass-line-soft);
+  animation: apps-in var(--dur-base) var(--ease-out) both;
+}
+.apps-install__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.apps-install__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-1);
+}
+.apps-install__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--ink-muted);
+}
+.apps-install__row--done .apps-install__icon { color: var(--green); }
+.apps-install__row--failed .apps-install__icon { color: var(--red); }
+.apps-install__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.apps-install__name {
+  font-weight: var(--weight-semibold);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.apps-install__msg {
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+.apps-install__row--failed .apps-install__msg {
+  color: var(--red-ink);
+}
+/* Indeterminate progress line under the active file */
+.apps-install__bar {
+  position: absolute;
+  left: 30px;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  overflow: hidden;
+}
+.apps-install__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: apps-progress 1.3s var(--ease-in-out) infinite;
+}
+@keyframes apps-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.apps-install__close {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-faint);
+  cursor: pointer;
+}
+.apps-install__close:hover {
+  background: var(--glass-fill);
+  color: var(--ink);
+}
+
+/* ---------- Toast ---------- */
+.apps-toast-region {
+  position: fixed;
+  left: calc(var(--sidebar-w) + (100vw - var(--sidebar-w) - var(--infobar-w)) / 2);
+  bottom: 88px;
+  z-index: 60;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.apps-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: min(560px, 70vw);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-highlight), inset 0 0 0 1px var(--glass-line), var(--shadow-md);
+  font-size: var(--text-base);
+  pointer-events: auto;
+  animation: apps-in var(--dur-base) var(--ease-out) both;
+}
+.apps-toast > span:first-child {
+  padding-right: var(--space-2);
+}
+.apps-toast--error {
+  box-shadow: var(--glass-highlight), inset 0 0 0 1px var(--red-line), var(--shadow-md);
+}
+.apps-toast__action {
+  flex: none;
+  padding: 5px var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--ink-on-light);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
+  cursor: pointer;
+}
+
+@media (max-width: 1150px) {
+  .apps-taskbar__title { display: none; }
+  .apps-search { width: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps-tile,
+  .apps-skeleton,
+  .apps-taskbar,
+  .apps-menu,
+  .apps-install,
+  .apps-toast,
+  .apps-tile__spinner svg,
+  .apps-spin,
+  .apps-install__bar::after {
+    animation: none;
+  }
+}

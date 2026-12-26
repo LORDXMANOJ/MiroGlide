@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">MirrorForge Companion</string>
+    <string name="status_connected">Connected to Desktop</string>
+    <string name="status_disconnected">Disconnected</string>
+    <string name="pair_button">Scan Desktop QR Code</string>
+    <string name="channel_name">MirrorForge Service</string>
+    <string name="channel_description">Maintains low-latency background connection with MirrorForge</string>
+</resources>

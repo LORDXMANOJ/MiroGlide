@@ -1,0 +1,133 @@
+/* How-to-connect animation. Each scene lasts SCENE_MS (4.2 s); keyframes are written
+   against that length. Every keyframe ends in its final state and uses fill "both",
+   so reduced motion (1 ms) shows the finished picture. */
+
+.ca {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font);
+  --scene: 4.2s;
+}
+
+.ca-t { fill: var(--ink); }
+.ca-t--md { font-size: 12px; font-weight: 600; }
+.ca-t--sm { font-size: 9px; }
+.ca-t--xs { font-size: 8px; }
+.ca-t--xxs { font-size: 6.5px; fill: var(--ink-muted); }
+.ca-t--strong { font-weight: 600; }
+.ca-t--muted { fill: var(--ink-muted); }
+
+.ca-row { fill: rgba(255, 255, 255, 0.07); }
+.ca-row--hi { fill: rgba(255, 255, 255, 0.14); stroke: rgba(255, 255, 255, 0.25); }
+
+/* ---- scene visibility ---- */
+.ca-s,
+.ca-cable,
+.ca-pc-done {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-out);
+}
+.scene-0 .ca-s0,
+.scene-1 .ca-s1,
+.scene-2 .ca-s2 {
+  opacity: 1;
+}
+.scene-1 .ca-cable,
+.scene-2 .ca-cable {
+  opacity: 1;
+}
+.ca-pc-wait { transition: opacity 300ms var(--ease-out); }
+
+/* ---- scene 0: toggle switches on after a tap ---- */
+.ca-toggle { fill: rgba(255, 255, 255, 0.28); }
+.scene-0 .ca-toggle { animation: ca-toggle-on var(--scene) var(--ease-out) both; }
+.scene-0 .ca-knob { animation: ca-knob-on var(--scene) var(--ease-out) both; }
+.scene-0 .ca-tap--s0 { animation: ca-tap var(--scene) var(--ease-out) both; --tap-at: 30%; }
+
+@keyframes ca-toggle-on {
+  0%, 38% { fill: rgba(255, 255, 255, 0.28); }
+  46%, 100% { fill: var(--green); }
+}
+@keyframes ca-knob-on {
+  0%, 38% { transform: translateX(0); }
+  48%, 100% { transform: translateX(9px); }
+}
+
+/* Finger tap: a ring that appears, presses, and fades. */
+.ca-tap {
+  fill: rgba(255, 255, 255, 0.35);
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ca-tap {
+  0%, 24% { opacity: 0; transform: scale(1.5); }
+  32% { opacity: 1; transform: scale(1); }
+  40% { opacity: 1; transform: scale(0.8); }
+  56%, 100% { opacity: 0; transform: scale(1.3); }
+}
+
+/* ---- scene 1: cable draws in, plug seats, phone shows charging ---- */
+.ca-cable__line { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.ca-cable__plug { transform-box: fill-box; }
+.scene-1 .ca-cable__line { animation: ca-draw var(--scene) var(--ease-in-out) both; }
+.scene-1 .ca-cable__plug { animation: ca-plug var(--scene) var(--ease-out) both; }
+.scene-1 .ca-bolt,
+.scene-1 .ca-bolt-ring,
+.scene-1 .ca-bolt-text { animation: ca-bolt var(--scene) var(--ease-out) both; }
+.ca-bolt, .ca-bolt-ring { transform-box: fill-box; transform-origin: center; }
+
+@keyframes ca-draw {
+  0%, 6% { stroke-dashoffset: 100; }
+  40%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes ca-plug {
+  0%, 36% { opacity: 0; transform: translateY(10px); }
+  44%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes ca-bolt {
+  0%, 46% { opacity: 0; transform: scale(0.6); }
+  56%, 100% { opacity: 1; transform: scale(1); }
+}
+
+/* ---- scene 2: Allow is tapped, dialog closes, PC says Connected ---- */
+.ca-allow-bg { fill: var(--accent-soft); }
+.ca-allow { fill: var(--accent); font-weight: 600; }
+.scene-2 .ca-tap--s2 { animation: ca-tap var(--scene) var(--ease-out) both; }
+.scene-2 .ca-allow-bg { animation: ca-allow-press var(--scene) var(--ease-out) both; }
+.scene-2 .ca-dialog { animation: ca-dialog-out var(--scene) var(--ease-out) both; transform-box: fill-box; transform-origin: center; }
+.scene-2 .ca-pc-wait { opacity: 0; transition-delay: 2.2s; }
+.scene-2 .ca-pc-done { opacity: 1; transition-delay: 2.2s; }
+
+@keyframes ca-allow-press {
+  0%, 34% { fill: var(--accent-soft); }
+  40%, 100% { fill: var(--accent-line); }
+}
+@keyframes ca-dialog-out {
+  0%, 48% { opacity: 1; transform: scale(1); }
+  58%, 100% { opacity: 0; transform: scale(0.94); }
+}
+
+/* ---- waiting dots on the PC ---- */
+.ca-dot { fill: var(--ink-muted); animation: ca-dot 1.2s ease-in-out infinite both; }
+.ca-dot--2 { animation-delay: 0.15s; }
+.ca-dot--3 { animation-delay: 0.3s; }
+@keyframes ca-dot {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* Paused by the user: freeze every running keyframe. */
+.ca-paused .ca * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ca * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+  }
+}

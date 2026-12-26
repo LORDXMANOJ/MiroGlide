@@ -1,0 +1,321 @@
+/* ---------- Dashboard ---------- */
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.home__loading {
+  min-height: 60vh;
+}
+
+/* The phone and where it sits next to this PC. Not a card: it is the page. */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.hero__info {
+  flex: 1;
+  min-width: 0;
+}
+.hero__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--green-ink);
+}
+.hero__link::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+.hero__name {
+  margin-top: var(--space-1);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.025em;
+}
+.hero__facts {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.hero__error {
+  margin-top: var(--space-2);
+  font-size: var(--text-md);
+  color: var(--red-ink);
+}
+
+/* ---------- Desk map ---------- */
+.desk {
+  flex: none;
+  width: 210px;
+  height: 168px;
+}
+.desk__pc {
+  fill: rgb(255 255 255 / 0.03);
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: 1.5;
+}
+.desk__phone {
+  fill: #000;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1.5;
+}
+.desk__level {
+  fill: var(--green-soft);
+}
+.desk__label {
+  fill: var(--ink-faint);
+  font-size: var(--text-xs);
+}
+.desk__edge {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.desk--off .desk__edge {
+  stroke: rgb(255 255 255 / 0.2);
+}
+.desk__cursor {
+  fill: var(--ink);
+  transition: transform var(--dur-slow) var(--ease-in-out);
+}
+
+/* ---------- Below ---------- */
+.home__cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+/* Scrolls inside once it is longer than the window, so the switches stay in reach. */
+.home__inbox {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 260px;
+  max-height: max(380px, calc(100vh - 290px));
+}
+.home__switches h2 {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+/* ---------- No phone ---------- */
+.nophone {
+  flex: 1;
+  display: flex;
+  gap: var(--space-5);
+  align-items: center;
+  padding-top: var(--space-2);
+}
+.nophone__video {
+  position: relative;
+  flex: 1.5;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.4;
+  max-height: 560px;
+  padding: var(--space-4);
+  border-radius: var(--radius-xl);
+  background: rgb(0 0 0 / 0.3);
+  box-shadow: inset 0 0 0 1px var(--glass-line-soft);
+}
+.nophone__pause {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--dur-fast);
+}
+/* 40px hit area around the 32px button */
+.nophone__pause::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.nophone__pause:hover {
+  background: rgb(255 255 255 / 0.2);
+  color: var(--ink);
+}
+.nophone__steps {
+  flex: 1;
+  min-width: 290px;
+  max-width: 420px;
+}
+.nophone__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  margin-bottom: var(--space-4);
+}
+.nophone__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.step {
+  display: flex;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition-property: background-color, box-shadow;
+  transition-duration: var(--dur-base);
+  transition-timing-function: var(--ease-out);
+}
+.step:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+.step--current,
+.step--current:hover {
+  background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 0 0 1px var(--glass-line-soft);
+}
+.step__num {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--ink-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  transition-property: background-color, color;
+  transition-duration: var(--dur-base);
+}
+.step--current .step__num {
+  background: var(--ink);
+  color: var(--ink-on-light);
+}
+.step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.step__title {
+  font-weight: var(--weight-semibold);
+  color: var(--ink-muted);
+  line-height: 26px;
+  transition: color var(--dur-base);
+}
+.step--current .step__title {
+  color: var(--ink);
+}
+.step__hint {
+  font-size: var(--text-md);
+  color: var(--ink-faint);
+}
+.nophone__wait {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--glass-line-soft);
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+.nophone__wait--action {
+  color: var(--amber-ink);
+}
+.nophone__pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.nophone__wait--action .nophone__pulse {
+  background: var(--amber);
+}
+.nophone__pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 1.8s var(--ease-out) infinite;
+}
+@keyframes pulse {
+  from { opacity: 0.6; transform: scale(1); }
+  to { opacity: 0; transform: scale(2.6); }
+}
+
+/* ---------- First-run pop-up art ---------- */
+.popup-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+}
+.popup-icon--blue {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+}
+.popup-art__arrow {
+  animation: nudge 1.6s var(--ease-in-out) infinite;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+/* Very narrow: stack the no-phone layout. */
+@media (max-width: 900px) {
+  .nophone {
+    flex-direction: column;
+  }
+  .nophone__video {
+    flex: none;
+    height: 300px;
+  }
+  .nophone__steps {
+    max-width: none;
+    align-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nophone__pulse::after,
+  .popup-art__arrow {
+    animation: none;
+  }
+}

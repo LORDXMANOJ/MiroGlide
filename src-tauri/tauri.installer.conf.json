@@ -1,0 +1,39 @@
+{
+  "bundle": {
+    "publisher": "MiroGlide",
+    "homepage": "https://github.com/LORDXMANOJ/MiroGlide",
+    "copyright": "Copyright 2026 LORDXMANOJ and MiroGlide contributors",
+    "category": "Utility",
+    "shortDescription": "Your Android phone, part of your Windows PC",
+    "resources": {
+      "../bin/adb.exe": "bin/adb.exe",
+      "../bin/AdbWinApi.dll": "bin/AdbWinApi.dll",
+      "../bin/AdbWinUsbApi.dll": "bin/AdbWinUsbApi.dll",
+      "../bin/scrcpy.exe": "bin/scrcpy.exe",
+      "../bin/scrcpy-server": "bin/scrcpy-server",
+      "../bin/scrcpy.png": "bin/scrcpy.png",
+      "../bin/disconnected.png": "bin/disconnected.png",
+      "../bin/SDL3.dll": "bin/SDL3.dll",
+      "../bin/avcodec-62.dll": "bin/avcodec-62.dll",
+      "../bin/avformat-62.dll": "bin/avformat-62.dll",
+      "../bin/avutil-60.dll": "bin/avutil-60.dll",
+      "../bin/swresample-6.dll": "bin/swresample-6.dll",
+      "../bin/libusb-1.0.dll": "bin/libusb-1.0.dll",
+      "../bin/companion.apk": "bin/companion.apk",
+      "../bin/THIRD-PARTY.txt": "licences/THIRD-PARTY.txt",
+      "../licences/README.md": "licences/README.md",
+      "../licences/LGPL-2.1.txt": "licences/LGPL-2.1.txt",
+      "../licences/SDL.txt": "licences/SDL.txt",
+      "../licences/dav1d.txt": "licences/dav1d.txt",
+      "../LICENSE": "LICENSE",
+      "../NOTICE": "NOTICE"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "installerHooks": "installer/hooks.nsh"
+      }
+    }
+  }
+}

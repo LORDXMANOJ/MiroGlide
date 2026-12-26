@@ -1,0 +1,116 @@
+/* MiroGlide design tokens. Use these variables everywhere; never hard-code colours,
+   radii or durations in components. See docs/CONVENTIONS.md. */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Colour: text (each step is readable on every surface: 4.5:1 or better) ---- */
+  --ink: #f2f3f5;
+  --ink-muted: rgb(242 243 245 / 0.7);
+  --ink-faint: rgb(242 243 245 / 0.54);
+  --ink-on-light: #111216;
+
+  /* ---- Colour: one accent; the others only ever mean a state ---- */
+  --accent: #5ac8fa;              /* on, selected, unread, meters */
+  --accent-soft: rgb(90 200 250 / 0.14);
+  --accent-line: rgb(90 200 250 / 0.32);
+  --green: #3ecf74;               /* connected, charging */
+  --green-soft: rgb(62 207 116 / 0.13);
+  --green-line: rgb(62 207 116 / 0.28);
+  --green-ink: #86e5a8;
+  --amber: #f5c451;               /* waiting / needs action */
+  --amber-soft: rgb(245 196 81 / 0.12);
+  --amber-line: rgb(245 196 81 / 0.28);
+  --amber-ink: #f8d98d;
+  --red: #ff5a50;                 /* errors */
+  --red-soft: rgb(255 90 80 / 0.14);
+  --red-line: rgb(255 90 80 / 0.32);
+  --red-ink: #ffaaa3;
+
+  /* ---- The desk behind everything: graphite with a little light from the top left ---- */
+  --wallpaper: radial-gradient(900px 420px at 0% -8%, rgb(120 132 176 / 0.16), transparent 70%);
+  --wallpaper-base: #0b0c0f;
+  /* Sheet that holds the current page, one step above the desk. */
+  --sheet: #121317;
+
+  /* ---- Surfaces. Cards are flat; only things that float (menus, pop-ups) are glass. ---- */
+  --glass-bg: linear-gradient(rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.035));
+  --glass-bg-strong: linear-gradient(rgb(37 39 46 / 0.88), rgb(30 32 38 / 0.88));
+  --glass-fill: rgb(255 255 255 / 0.055);     /* flat fill: chips, inputs, rows */
+  --glass-fill-hover: rgb(255 255 255 / 0.09);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --glass-line-soft: rgb(255 255 255 / 0.065);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 24px rgb(0 0 0 / 0.28);
+  --shadow-lg: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 64px rgb(0 0 0 / 0.55);
+
+  /* ---- Chrome (title bar, sidebar, info bar) ---- */
+  --titlebar-h: 38px;
+  --sidebar-w: 212px;
+  --infobar-w: 52px;
+  --infobar-w-open: 260px;
+  --infobar-bg: #000;
+  --inbox-w: 372px;
+
+  /* ---- Radii (concentric: outer = inner + padding) ---- */
+  --radius-xs: 6px;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Spacing (4 px grid) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- Typography ---- */
+  --font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* ---- Motion (150-300 ms ease-out; reduced motion turns these off) ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 260ms;
+
+  /* ---- Focus ---- */
+  --focus-ring: 0 0 0 2px var(--wallpaper-base), 0 0 0 4px rgb(255 255 255 / 0.7);
+
+  /* ---- glisse (Liquid Glass components) theme hooks ---- */
+  --lg-fill: #0a84ff;
+  --lg-on: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,118 @@
+/* Ctrl+K. No open/close animation: it is used many times a day and must feel instant. */
+
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 12vh var(--space-6) var(--space-6);
+  background: rgb(0 0 0 / 0.45);
+}
+.palette {
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: 100%;
+  max-height: min(460px, 74vh);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0 0 1px var(--glass-line), var(--shadow-lg);
+  overflow: hidden;
+}
+.palette__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+  height: 50px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--glass-line-soft);
+}
+.palette__search svg,
+.palette__item svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ink-muted);
+}
+.palette__search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-lg);
+  user-select: text;
+}
+.palette__search input:focus-visible {
+  box-shadow: none; /* always focused while open: the caret says enough */
+}
+.palette__search input::placeholder {
+  color: var(--ink-faint);
+}
+.palette__note,
+.palette__none {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-md);
+  color: var(--ink-muted);
+}
+.palette__note--error {
+  color: var(--red-ink);
+}
+.palette__none {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+.palette__list {
+  padding: var(--space-2);
+  overflow-y: auto;
+}
+.palette__list ul {
+  list-style: none;
+  padding: 0;
+}
+.palette__group {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+.palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 38px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  scroll-margin: var(--space-8) 0 var(--space-2);
+  cursor: pointer;
+}
+.palette__item > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette__item[aria-selected="true"] {
+  background: var(--glass-fill-hover);
+}
+.palette__item[aria-selected="true"] svg {
+  color: var(--ink);
+}
+.palette__keys {
+  display: flex;
+  gap: 3px;
+}
+.palette__spin {
+  animation: palette-spin 0.8s linear infinite;
+}
+@keyframes palette-spin {
+  to { transform: rotate(360deg); }
+}

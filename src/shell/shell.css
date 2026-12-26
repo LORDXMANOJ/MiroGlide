@@ -1,0 +1,351 @@
+/* App frame: title bar, sidebar, main area, right info bar. */
+
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--wallpaper);
+  background-color: var(--wallpaper-base);
+  overflow: hidden;
+}
+
+/* ---------- Title bar ---------- */
+.titlebar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--titlebar-h);
+  flex: none;
+  padding-left: var(--space-4);
+}
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+.titlebar__buttons {
+  display: flex;
+  height: 100%;
+}
+.titlebar__btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  transition-property: background-color, color;
+  transition-duration: var(--dur-fast);
+}
+.titlebar__btn svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.titlebar__btn:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: var(--ink);
+}
+.titlebar__btn--close:hover {
+  background: #c42b1c;
+  color: #fff;
+}
+.titlebar__btn--close svg {
+  shape-rendering: geometricPrecision;
+}
+.titlebar__btn:focus-visible {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+
+/* ---------- Body ---------- */
+.app__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* Leave room for the collapsed info bar; the open bar overlays content. */
+  padding-right: var(--infobar-w);
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-w);
+  flex: none;
+  padding: var(--space-2) var(--space-3) var(--space-4);
+}
+.sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar__list--bottom {
+  margin-top: auto;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  text-align: left;
+  cursor: pointer;
+  transition-property: background-color, color, box-shadow, scale;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+.nav-item__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.nav-item:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: var(--ink);
+}
+.nav-item:active {
+  scale: 0.98;
+}
+.nav-item--active,
+.nav-item--active:hover {
+  background: var(--glass-fill-hover);
+  color: var(--ink);
+}
+.nav-item--quiet:not(.nav-item--active) {
+  color: var(--ink-faint);
+}
+
+.sidebar__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 34px;
+  margin-bottom: var(--space-4);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgb(0 0 0 / 0.28);
+  box-shadow: inset 0 0 0 1px var(--glass-line-soft);
+  color: var(--ink-faint);
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+  transition-property: color, box-shadow;
+  transition-duration: var(--dur-fast);
+}
+.sidebar__search:hover {
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+.sidebar__search:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+.sidebar__search svg {
+  width: 16px;
+  height: 16px;
+  margin: 0 1px;
+}
+.sidebar__search span {
+  flex: 1;
+}
+
+/* ---------- Main: a sheet lying on the desk ---------- */
+.app__main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  background: var(--sheet);
+  border-top-left-radius: var(--radius-lg);
+  box-shadow: inset 1px 1px 0 var(--glass-line-soft);
+  outline: none;
+}
+.app__main:focus-visible {
+  box-shadow: inset 1px 1px 0 var(--glass-line-soft);
+}
+.app__page {
+  display: flex;
+  flex-direction: column;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100%;
+  animation: page-in var(--dur-base) var(--ease-out);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- Right info bar ---------- */
+.infobar {
+  position: absolute;
+  z-index: 20;
+  top: var(--titlebar-h);
+  right: 0;
+  bottom: 0;
+  width: var(--infobar-w);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) 0;
+  overflow: hidden;
+  background: var(--infobar-bg);
+  box-shadow: inset 1px 0 0 var(--glass-line-soft);
+  transition: width var(--dur-base) var(--ease-out);
+}
+/* Stays slim while a panel is open beside it. */
+.infobar:not(.infobar--still):is(:hover, :has(:focus-visible)) {
+  width: var(--infobar-w-open);
+  box-shadow: inset 1px 0 0 var(--glass-line), var(--shadow-lg);
+}
+.infobar__button {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+.infobar__button:hover,
+.infobar__button[aria-expanded="true"] {
+  background: var(--glass-fill);
+}
+.infobar__button:focus-visible {
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.7);
+}
+.infobar__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: var(--infobar-w-open);
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+}
+.infobar__icon {
+  display: grid;
+  place-items: center;
+  width: var(--infobar-w);
+  height: 22px;
+  flex: none;
+  color: var(--ink);
+  transition: opacity var(--dur-base);
+}
+.infobar__icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.8;
+}
+.infobar__icon svg.is-low {
+  color: var(--red);
+}
+.infobar__row--dim .infobar__icon {
+  opacity: 0.38;
+}
+.infobar__badge-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.infobar__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  opacity: 0;
+  translate: -6px 0;
+  transition-property: opacity, translate;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+}
+.infobar:not(.infobar--still):is(:hover, :has(:focus-visible)) .infobar__text {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: 80ms;
+  transition-duration: var(--dur-base);
+}
+.infobar__title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.infobar__detail {
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.infobar__meter {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.15);
+  overflow: hidden;
+}
+.infobar__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+.infobar__media {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.infobar__media button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.08);
+  cursor: pointer;
+}
+.infobar__media button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+.infobar__media button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.infobar__media svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app__page {
+    animation: none;
+  }
+}

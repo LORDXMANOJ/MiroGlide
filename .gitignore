@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.local
+src-tauri/target/
+src-tauri/gen/
+glide-core/target/
+**/*.rs.bk
+*.log
+android-companion/.gradle/
+android-companion/.kotlin/
+android-companion/**/build/
+android-companion/local.properties
+.env
+.env*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+# External tools (scripts/get-tools.ps1 downloads them, see bin/README.md)
+bin/*
+!bin/README.md

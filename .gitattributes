@@ -1,0 +1,7 @@
+# Old pictures and drafts from planning: kept in the working history, not in the published version.
+docs/audit export-ignore
+docs/mockups export-ignore
+docs/screenshots export-ignore
+*.bat text eol=crlf
+# The Gradle start script must keep Unix line endings, or Linux cannot run it.
+gradlew text eol=lf

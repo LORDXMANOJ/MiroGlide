@@ -1,0 +1,63 @@
+# Installs the setup file of a release on a clean Windows, starts MiroGlide and removes it again.
+name: Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release (drafts work too)
+        required: true
+
+permissions:
+  contents: write # needed to see drafts
+
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download
+        run: |
+          gh release download $env:TAG --pattern "MiroGlide-Setup-*.exe" --pattern "SHA256SUMS.txt" --pattern "*.apk"
+          foreach ($line in Get-Content SHA256SUMS.txt) {
+            $hash, $name = $line -split '\s+', 2
+            if ((Get-FileHash $name).Hash -ne $hash) { throw "$name is not the file in SHA256SUMS.txt" }
+            "$name OK"
+          }
+      - name: Install
+        run: |
+          $p = Start-Process (Get-Item MiroGlide-Setup-*.exe) /S -Wait -PassThru
+          if ($p.ExitCode) { throw "setup ended with $($p.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\MiroGlide"
+          Get-ChildItem $dir -Recurse -File | ForEach-Object { "{0,10} {1}" -f $_.Length, $_.FullName.Substring($dir.Length) }
+          & "$dir\bin\adb.exe" version; if ($LASTEXITCODE) { throw "adb does not start" }
+          & "$dir\bin\scrcpy.exe" --version; if ($LASTEXITCODE) { throw "scrcpy does not start" }
+          if ((Get-FileHash "$dir\bin\companion.apk").Hash -ne (Get-FileHash (Get-Item *.apk)).Hash) { throw "the phone app inside is another one" }
+          Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "MiroGlide*" | Select-Object -Expand Name
+      - name: Start
+        run: |
+          Start-Process "$env:LOCALAPPDATA\MiroGlide\miroglide.exe"
+          Start-Sleep 20
+          $p = Get-Process miroglide
+          "window: '$($p.MainWindowTitle)', responding: $($p.Responding)"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [Windows.Forms.SystemInformation]::VirtualScreen
+          $i = New-Object Drawing.Bitmap $b.Width, $b.Height
+          [Drawing.Graphics]::FromImage($i).CopyFromScreen($b.Location, [Drawing.Point]::Empty, $b.Size)
+          $i.Save("$pwd\screen.png")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen
+          path: screen.png
+      - name: Remove
+        run: |
+          $dir = "$env:LOCALAPPDATA\MiroGlide"
+          Stop-Process -Name miroglide; Start-Sleep 2
+          Start-Process "$dir\uninstall.exe" /S -Wait
+          Start-Sleep 8
+          if (Test-Path $dir) { Get-ChildItem $dir -Recurse | Select-Object -Expand FullName; throw "files are left" }
+          "Removed."
