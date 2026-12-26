@@ -22,11 +22,10 @@ jobs:
     steps:
       - name: Download
         run: |
-          gh release download $env:TAG --pattern "MiroGlide-Setup-*.exe" --pattern "SHA256SUMS.txt" --pattern "*.apk"
-          foreach ($line in Get-Content SHA256SUMS.txt) {
-            $hash, $name = $line -split '\s+', 2
-            if ((Get-FileHash $name).Hash -ne $hash) { throw "$name is not the file in SHA256SUMS.txt" }
-            "$name OK"
+          gh release download $env:TAG --pattern "*.exe" --pattern "*.apk"
+          foreach ($a in (gh release view $env:TAG --json assets | ConvertFrom-Json).assets) {
+            if ("sha256:" + (Get-FileHash $a.name).Hash.ToLower() -ne $a.digest) { throw "$($a.name) is not the uploaded file" }
+            "$($a.name) OK"
           }
       - name: Install
         run: |
