@@ -889,13 +889,13 @@ const previewNote = (id: string, packageName: string, app: string, title: string
   ({ id, packageName, app, title, text, time: Date.now() - minutes * 60_000, canReply, unread }) satisfies PhoneNotification;
 
 let previewNotes: PhoneNotification[] = [
-  previewNote("1", "com.whatsapp", "WhatsApp", "Asha", "Are we still on for 7? I can pick you up from the station if the train is late.", 1, true, true),
+  previewNote("1", "com.whatsapp", "WhatsApp", "Aasha", "Are we still on for 7? I can pick you up from the station if the train is late.", 1, true, true),
   previewNote("2", "com.whatsapp", "WhatsApp", "Weekend trek", "Ravi: I booked the cab, share the cost later", 14, true, true),
   previewNote("3", "com.google.android.gm", "Gmail", "Library", "The book you reserved is ready to collect", 42),
   previewNote("4", "org.telegram.messenger", "Telegram", "Book club", "Mira: Sunday at 5 works for everyone", 95),
 ];
 let previewCalls: PhoneCall[] = !isTauri && new URLSearchParams(window.location.search).has("call")
-  ? [{ id: "c1", packageName: "com.whatsapp", app: "WhatsApp", name: "Asha", text: "Incoming voice call", ringing: true }]
+  ? [{ id: "c1", packageName: "com.whatsapp", app: "WhatsApp", name: "Aasha", text: "Incoming voice call", ringing: true }]
   : [];
 let previewNotesChanged: () => void = () => undefined;
 const previewLink = (): NotificationLink => {
